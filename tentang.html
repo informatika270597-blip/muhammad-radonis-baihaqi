@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami - POLITIKA.ID</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    :root {
+      --navy: #0B192C;
+      --red: #B8001F;
+      --gold: #FFC107;
+    }
+
+    body {
+      background: #f5f6f8;
+      color: #172033;
+    }
+
+    .navy { background: var(--navy); }
+    .red { background: var(--red); }
+    .text-navy { color: var(--navy); }
+    .text-red { color: var(--red); }
+
+    .nav-link { transition: .3s; }
+    .nav-link:hover { color: var(--gold); }
+
+    .section-line {
+      width: 5px;
+      height: 27px;
+      background: var(--red);
+      border-radius: 5px;
+    }
+
+    .info-card {
+      transition: .3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.09);
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="navy text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <span><i class="fa-solid fa-calendar mr-1"></i> Kamis, 12 November 2026</span>
+      <span id="clock">00:00:00 WIB</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap justify-between items-center gap-4">
+
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="red text-white w-12 h-12 flex items-center justify-center rounded-lg">
+          <i class="fa-solid fa-landmark text-2xl"></i>
+        </div>
+
+        <div>
+          <h1 class="text-3xl font-black tracking-tight text-navy">
+            POLITIKA<span class="text-red">.ID</span>
+          </h1>
+          <p class="text-xs text-gray-500 tracking-widest">
+            MENGAWAL DEMOKRASI, MENYUARAKAN FAKTA
+          </p>
+        </div>
+      </a>
+
+      <a href="kategori.html"
+        class="border border-gray-200 px-5 py-2 rounded-full text-sm font-semibold text-navy hover:bg-gray-100">
+        <i class="fa-solid fa-newspaper mr-2"></i>
+        Jelajahi Berita
+      </a>
+
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="navy text-white sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex gap-7 overflow-x-auto whitespace-nowrap py-4 text-sm font-semibold">
+
+        <a href="index.html" class="nav-link">
+          <i class="fa-solid fa-house mr-1"></i> Beranda
+        </a>
+
+        <a href="kategori.html" class="nav-link">Kategori</a>
+
+        <a href="nasional.html" class="nav-link">Nasional</a>
+
+        <a href="pemerintahan.html" class="nav-link">Pemerintahan</a>
+
+        <a href="dpr.html" class="nav-link">Parlemen</a>
+
+        <a href="tentang.html"
+          class="text-yellow-400 border-b-2 border-yellow-400 pb-1">
+          Tentang Kami
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main>
+
+    <section class="navy hero-pattern text-white relative overflow-hidden">
+
+      <div class="max-w-7xl mx-auto px-4 py-20 md:py-28 text-center">
+
+        <span class="inline-block bg-white/10 text-yellow-400 px-4 py-2 rounded-full text-xs font-bold tracking-widest">
+          MENGENAL POLITIKA.ID
+        </span>
+
+        <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
+          TENTANG <span class="text-yellow-400">KAMI</span>
+        </h2>
+
+        <p class="text-gray-300 max-w-2xl mx-auto mt-6 leading-relaxed text-sm md:text-base">
+          Mengenal lebih dekat POLITIKA.ID, portal berita dan informasi
+          yang hadir untuk memberikan wawasan mengenai politik,
+          pemerintahan, demokrasi, dan kehidupan nasional.
+        </p>
+
+        <a href="#profil"
+          class="inline-block mt-8 bg-red-700 hover:bg-red-800 px-7 py-3 rounded-lg font-bold transition">
+          Kenali Kami
+          <i class="fa-solid fa-arrow-down ml-2"></i>
+        </a>
+
+      </div>
+
+      <div class="absolute -bottom-20 -right-10 opacity-10">
+        <i class="fa-solid fa-landmark text-[280px]"></i>
+      </div>
+
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profil" class="max-w-7xl mx-auto px-4 py-16">
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+          <span class="text-red-700 font-black text-sm tracking-widest">
+            PROFIL WEBSITE
+          </span>
+
+          <h2 class="text-3xl md:text-4xl font-black text-navy mt-3 mb-6">
+            Siapa Kami?
+          </h2>
+
+          <p class="text-gray-600 leading-relaxed mb-5">
+            POLITIKA.ID merupakan sebuah portal informasi digital
+            yang dirancang untuk menyajikan berbagai pembahasan
+            mengenai politik, pemerintahan, dan perkembangan nasional.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed mb-5">
+            Website ini menjadi media pembelajaran untuk mengenal
+            isu-isu publik, memahami sistem pemerintahan, serta
+            meningkatkan wawasan masyarakat mengenai kehidupan demokrasi.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed">
+            Melalui penyajian informasi yang mudah dipahami,
+            POLITIKA.ID berupaya mendorong pembaca agar lebih kritis,
+            terbuka, dan bijak dalam menerima informasi.
+          </p>
+        </div>
+
+        <div class="relative">
+
+          <img
+            src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1000"
+            alt="Ilustrasi gedung pemerintahan"
+            class="w-full h-80 md:h-96 object-cover rounded-2xl shadow-xl">
+
+          <div class="absolute -bottom-5 -left-5 red text-white p-5 rounded-xl shadow-lg">
+            <p class="text-3xl font-black">P.ID</p>
+            <p class="text-xs text-red-100">POLITIKA.ID</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VISION MISSION -->
+    <section class="bg-white py-16">
+
+      <div class="max-w-7xl mx-auto px-4">
+
+        <div class="text-center mb-10">
+
+          <span class="text-red-700 text-sm font-black tracking-widest">
+            ARAH DAN TUJUAN
+          </span>
+
+          <h2 class="text-3xl font-black text-navy mt-3">
+            VISI DAN MISI KAMI
+          </h2>
+
+          <p class="text-gray-500 text-sm mt-3 max-w-xl mx-auto">
+            Landasan yang menjadi pedoman dalam pengembangan
+            informasi dan edukasi di POLITIKA.ID.
+          </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-7">
+
+          <!-- VISION -->
+          <div class="info-card navy text-white rounded-2xl p-8">
+
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-yellow-400 text-2xl mb-6">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <h3 class="text-2xl font-black mb-4">
+              VISI
+            </h3>
+
+            <p class="text-gray-300 leading-relaxed">
+              Menjadi media informasi dan edukasi yang membantu
+              masyarakat memahami perkembangan politik,
+              pemerintahan, dan demokrasi Indonesia secara
+              kritis dan bertanggung jawab.
+            </p>
+
+          </div>
+
+          <!-- MISSION -->
+          <div class="info-card bg-gray-50 border border-gray-100 rounded-2xl p-8">
+
+            <div class="w-14 h-14 rounded-xl bg-red-50 text-red-700 flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <h3 class="text-2xl font-black text-navy mb-4">
+              MISI
+            </h3>
+
+            <ul class="space-y-3 text-gray-600 text-sm leading-relaxed">
+
+              <li class="flex gap-3">
+                <i class="fa-solid fa-check text-red-700 mt-1"></i>
+                Menyajikan informasi yang jelas dan mudah dipahami.
+              </li>
+
+              <li class="flex gap-3">
+                <i class="fa-solid fa-check text-red-700 mt-1"></i>
+                Meningkatkan literasi politik dan pemerintahan.
+              </li>
+
+              <li class="flex gap-3">
+                <i class="fa-solid fa-check text-red-700 mt-1"></i>
+                Mendorong sikap kritis dan bijak dalam menerima informasi.
+              </li>
+
+              <li class="flex gap-3">
+                <i class="fa-solid fa-check text-red-700 mt-1"></i>
+                Mengembangkan media digital yang informatif dan edukatif.
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VALUES -->
+    <section class="max-w-7xl mx-auto px-4 py-16">
+
+      <div class="text-center mb-10">
+
+        <span class="text-red-700 font-black text-sm tracking-widest">
+          NILAI KAMI
+        </span>
+
+        <h2 class="text-3xl font-black text-navy mt-3">
+          PRINSIP POLITIKA.ID
+        </h2>
+
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="info-card bg-white rounded-xl p-6 text-center shadow-sm">
+
+          <div class="w-14 h-14 mx-auto rounded-full bg-red-50 text-red-700 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-check-double"></i>
+          </div>
+
+          <h3 class="font-black text-navy mb-2">Akurasi</h3>
+
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Mengutamakan ketepatan informasi dan pemeriksaan sumber.
+          </p>
+
+        </div>
+
+        <div class="info-card bg-white rounded-xl p-6 text-center shadow-sm">
+
+          <div class="w-14 h-14 mx-auto rounded-full bg-yellow-50 text-yellow-600 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+
+          <h3 class="font-black text-navy mb-2">Objektivitas</h3>
+
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Berusaha menyajikan informasi secara berimbang dan adil.
+          </p>
+
+        </div>
+
+        <div class="info-card bg-white rounded-xl p-6 text-center shadow-sm">
+
+          <div class="w-14 h-14 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <h3 class="font-black text-navy mb-2">Edukasi</h3>
+
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Mengutamakan informasi yang menambah wawasan pembaca.
+          </p>
+
+        </div>
+
+        <div class="info-card bg-white rounded-xl p-6 text-center shadow-sm">
+
+          <div class="w-14 h-14 mx-auto rounded-full bg-green-50 text-green-600 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <h3 class="font-black text-navy mb-2">Tanggung Jawab</h3>
+
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Menghargai pembaca dan memperhatikan dampak informasi.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COVERAGE -->
+    <section class="navy text-white py-16">
+
+      <div class="max-w-7xl mx-auto px-4">
+
+        <div class="text-center mb-10">
+
+          <span class="text-yellow-400 font-bold text-sm tracking-widest">
+            RUANG LINGKUP
+          </span>
+
+          <h2 class="text-3xl font-black mt-3">
+            APA YANG KAMI BAHAS?
+          </h2>
+
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <a href="nasional.html"
+            class="info-card bg-white/10 border border-white/10 rounded-xl p-6 hover:bg-white/15">
+
+            <i class="fa-solid fa-flag text-yellow-400 text-3xl mb-4"></i>
+
+            <h3 class="font-bold text-lg mb-2">Nasional</h3>
+
+            <p class="text-gray-300 text-sm">
+              Informasi mengenai perkembangan Indonesia.
+            </p>
+
+          </a>
+
+          <a href="pemerintahan.html"
+            class="info-card bg-white/10 border border-white/10 rounded-xl p-6 hover:bg-white/15">
+
+            <i class="fa-solid fa-landmark text-yellow-400 text-3xl mb-4"></i>
+
+            <h3 class="font-bold text-lg mb-2">Pemerintahan</h3>
+
+            <p class="text-gray-300 text-sm">
+              Kebijakan, lembaga negara, dan pelayanan publik.
+            </p>
+
+          </a>
+
+          <a href="dpr.html"
+            class="info-card bg-white/10 border border-white/10 rounded-xl p-6 hover:bg-white/15">
+
+            <i class="fa-solid fa-users text-yellow-400 text-3xl mb-4"></i>
+
+            <h3 class="font-bold text-lg mb-2">Parlemen</h3>
+
+            <p class="text-gray-300 text-sm">
+              Informasi mengenai parlemen dan fungsi legislasi.
+            </p>
+
+          </a>
+
+          <a href="kategori.html"
+            class="info-card bg-white/10 border border-white/10 rounded-xl p-6 hover:bg-white/15">
+
+            <i class="fa-solid fa-layer-group text-yellow-400 text-3xl mb-4"></i>
+
+            <h3 class="font-bold text-lg mb-2">Kategori Berita</h3>
+
+            <p class="text-gray-300 text-sm">
+              Menjelajahi berbagai topik dan artikel lainnya.
+            </p>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="max-w-7xl mx-auto px-4 py-16">
+
+      <div class="bg-white rounded-2xl shadow-sm p-8 md:p-12 text-center">
+
+        <div class="w-16 h-16 mx-auto red text-white rounded-2xl flex items-center justify-center text-3xl mb-6">
+          <i class="fa-solid fa-newspaper"></i>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl font-black text-navy mb-4">
+          Mari Tingkatkan Wawasan
+        </h2>
+
+        <p class="text-gray-500 max-w-xl mx-auto leading-relaxed mb-7">
+          Jadilah pembaca yang aktif, kritis, dan bijak dalam memahami
+          informasi mengenai politik serta perkembangan bangsa.
+        </p>
+
+        <a href="index.html"
+          class="inline-block red text-white px-7 py-3 rounded-lg font-bold hover:bg-red-800 transition">
+          Kembali ke Beranda
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="navy text-white">
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+
+      <div class="grid md:grid-cols-3 gap-9">
+
+        <div>
+          <h2 class="text-2xl font-black mb-3">
+            POLITIKA<span class="text-yellow-400">.ID</span>
+          </h2>
+
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Portal informasi politik dan pemerintahan yang
+            mengutamakan edukasi, keterbukaan, dan literasi masyarakat.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-4">Navigasi</h3>
+
+          <div class="space-y-2 text-sm text-gray-400">
+            <p><a href="index.html" class="hover:text-yellow-400">Beranda</a></p>
+            <p><a href="kategori.html" class="hover:text-yellow-400">Kategori</a></p>
+            <p><a href="nasional.html" class="hover:text-yellow-400">Nasional</a></p>
+            <p><a href="pemerintahan.html" class="hover:text-yellow-400">Pemerintahan</a></p>
+            <p><a href="tentang.html" class="hover:text-yellow-400">Tentang Kami</a></p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-4">Ikuti Kami</h3>
+
+          <div class="flex gap-3">
+            <a href="#" aria-label="Instagram"
+              class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-700">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook"
+              class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-700">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube"
+              class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-red-700">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-white/10 my-8">
+
+      <p class="text-center text-xs text-gray-500">
+        © 2026 POLITIKA.ID. Website proyek pembelajaran.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function updateClock() {
+      const time = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(new Date());
+
+      document.getElementById("clock").textContent = time + " WIB";
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>

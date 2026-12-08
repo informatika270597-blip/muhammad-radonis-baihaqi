@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kategori Berita | POLITIKA.ID</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+}
+
+:root {
+    --navy: #0B192C;
+    --red: #B8001F;
+    --gold: #FFC107;
+}
+
+.navy {
+    background: var(--navy);
+}
+
+.text-navy {
+    color: var(--navy);
+}
+
+.text-red {
+    color: var(--red);
+}
+
+.red {
+    background: var(--red);
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+.category-btn {
+    transition: .25s ease;
+}
+
+.category-btn.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.news-card {
+    transition: .3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.10);
+}
+
+.news-card img {
+    transition: .5s;
+}
+
+.news-card:hover img {
+    transform: scale(1.06);
+}
+
+.fade-in {
+    animation: fadeIn .7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body class="text-gray-800">
+
+<!-- TOPBAR -->
+<div class="navy text-gray-300 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-2">
+
+        <span>
+            <i class="fa-regular fa-clock mr-2"></i>
+            <span id="clock">Memuat waktu...</span>
+        </span>
+
+        <span>
+            <i class="fa-solid fa-newspaper mr-1"></i>
+            PORTAL BERITA POLITIK INDONESIA
+        </span>
+
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white sticky top-0 z-50 shadow-sm">
+
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap justify-between items-center gap-4">
+
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="navy text-white w-14 h-14 rounded-xl flex items-center justify-center border-b-4 border-red-700">
+                <i class="fa-solid fa-newspaper text-2xl"></i>
+            </div>
+
+            <div>
+                <h1 class="text-3xl font-black text-navy">
+                    POLITIKA<span class="text-red-700">.ID</span>
+                </h1>
+
+                <p class="text-[10px] text-gray-500 tracking-widest font-semibold">
+                    MENGAWAL DEMOKRASI, MENYUARAKAN FAKTA
+                </p>
+            </div>
+
+        </a>
+
+        <div class="relative w-full md:w-80">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari kategori atau berita..."
+                class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 pl-11 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-900">
+
+            <i class="fa-solid fa-search absolute left-4 top-4 text-gray-400"></i>
+
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navy text-white">
+
+        <div class="max-w-7xl mx-auto px-4 flex gap-8 overflow-x-auto whitespace-nowrap">
+
+            <a href="index.html" class="nav-link py-4">
+                <i class="fa-solid fa-house mr-2"></i>Beranda
+            </a>
+
+            <a href="kategori.html" class="py-4 border-b-2 border-yellow-400 text-yellow-400">
+                <i class="fa-solid fa-layer-group mr-2"></i>Kategori
+            </a>
+
+            <a href="nasional.html" class="nav-link py-4">
+                <i class="fa-solid fa-landmark mr-2"></i>Nasional
+            </a>
+
+            <a href="pemerintahan.html" class="nav-link py-4">
+                <i class="fa-solid fa-building-columns mr-2"></i>Pemerintahan
+            </a>
+
+            <a href="dpr.html" class="nav-link py-4">
+                <i class="fa-solid fa-users mr-2"></i>DPR & Parlemen
+            </a>
+
+            <a href="tentang.html" class="nav-link py-4">
+                <i class="fa-solid fa-circle-info mr-2"></i>Tentang Kami
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- BREADCRUMB -->
+<div class="bg-white border-b border-gray-200">
+
+    <div class="max-w-7xl mx-auto px-4 py-4 text-sm text-gray-500">
+
+        <a href="index.html" class="hover:text-red-700">
+            Beranda
+        </a>
+
+        <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
+
+        <span class="font-bold text-navy">
+            Kategori Berita
+        </span>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+
+    <!-- HERO -->
+    <section class="navy rounded-2xl p-8 md:p-12 text-white relative overflow-hidden fade-in">
+
+        <div class="relative z-10 max-w-2xl">
+
+            <span class="text-yellow-400 font-bold text-xs tracking-widest">
+                JELAJAHI INFORMASI
+            </span>
+
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-4 mb-5 leading-tight">
+                Kategori Berita POLITIKA.ID
+            </h2>
+
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+                Temukan berbagai informasi mengenai politik,
+                pemerintahan, demokrasi, kebijakan publik,
+                parlemen, dan perkembangan nasional Indonesia.
+            </p>
+
+        </div>
+
+        <i class="fa-solid fa-newspaper absolute right-10 bottom-5 text-white/5 text-9xl"></i>
+
+    </section>
+
+    <!-- CATEGORY -->
+    <section class="mt-12">
+
+        <div class="mb-7">
+
+            <p class="text-red-700 font-bold text-xs tracking-widest mb-2">
+                PILIH TOPIK FAVORITMU
+            </p>
+
+            <h2 class="text-2xl md:text-3xl font-extrabold text-navy">
+                Jelajahi Kategori
+            </h2>
+
+            <p class="text-gray-500 text-sm mt-2">
+                Pilih kategori untuk menampilkan berita sesuai topik.
+            </p>
+
+        </div>
+
+        <!-- CATEGORY BUTTONS -->
+        <div id="categoryButtons"
+            class="flex flex-wrap gap-3 mb-9">
+
+            <button class="category-btn active border px-5 py-3 rounded-xl text-sm font-bold"
+                data-category="Semua">
+                <i class="fa-solid fa-border-all mr-2"></i>
+                Semua Berita
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Nasional">
+                <i class="fa-solid fa-landmark mr-2"></i>
+                Nasional
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Pemerintahan">
+                <i class="fa-solid fa-building-columns mr-2"></i>
+                Pemerintahan
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Parlemen">
+                <i class="fa-solid fa-users mr-2"></i>
+                DPR & Parlemen
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Demokrasi">
+                <i class="fa-solid fa-scale-balanced mr-2"></i>
+                Demokrasi
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Kebijakan">
+                <i class="fa-solid fa-file-lines mr-2"></i>
+                Kebijakan Publik
+            </button>
+
+            <button class="category-btn bg-white border border-gray-200 px-5 py-3 rounded-xl text-sm font-bold hover:border-blue-900"
+                data-category="Daerah">
+                <i class="fa-solid fa-map-location-dot mr-2"></i>
+                Politik Daerah
+            </button>
+
+        </div>
+
+        <!-- RESULT INFORMATION -->
+        <div class="flex flex-wrap justify-between items-center border-b border-gray-200 pb-4 mb-6 gap-3">
+
+            <h3 class="font-bold text-navy">
+                <i class="fa-solid fa-newspaper text-red-700 mr-2"></i>
+                Hasil Berita
+            </h3>
+
+            <span id="resultCount" class="text-sm text-gray-500">
+                Menampilkan berita
+            </span>
+
+        </div>
+
+        <!-- NEWS GRID -->
+        <div id="newsContainer"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyMessage"
+            class="hidden bg-white rounded-xl p-12 text-center mt-5">
+
+            <i class="fa-solid fa-newspaper text-5xl text-gray-300 mb-5"></i>
+
+            <h3 class="font-bold text-xl text-navy">
+                Berita Tidak Ditemukan
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-2">
+                Coba pilih kategori atau kata kunci lainnya.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-100">
+
+            <div class="w-14 h-14 navy rounded-xl flex items-center justify-center text-white text-2xl mb-5">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-navy mb-3">
+                Informasi Politik
+            </h3>
+
+            <p class="text-gray-500 text-sm leading-relaxed">
+                Dapatkan informasi seputar perkembangan politik
+                Indonesia, kebijakan negara, dan berbagai
+                peristiwa yang memengaruhi kehidupan masyarakat.
+            </p>
+
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-100">
+
+            <div class="w-14 h-14 red rounded-xl flex items-center justify-center text-white text-2xl mb-5">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-navy mb-3">
+                Demokrasi dan Hukum
+            </h3>
+
+            <p class="text-gray-500 text-sm leading-relaxed">
+                Pelajari dinamika demokrasi, sistem ketatanegaraan,
+                hukum, serta peran masyarakat dalam kehidupan
+                berbangsa dan bernegara.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="navy text-white mt-16">
+
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <div>
+
+            <h2 class="text-3xl font-black mb-3">
+                POLITIKA<span class="text-red-500">.ID</span>
+            </h2>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+                Mengawal Demokrasi, Menyuarakan Fakta.
+                Portal informasi politik dan pemerintahan Indonesia.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 class="font-bold text-yellow-400 mb-4">
+                Navigasi
+            </h3>
+
+            <ul class="space-y-3 text-sm text-gray-300">
+
+                <li><a href="index.html" class="hover:text-yellow-400">Beranda</a></li>
+                <li><a href="kategori.html" class="hover:text-yellow-400">Kategori Berita</a></li>
+                <li><a href="nasional.html" class="hover:text-yellow-400">Nasional</a></li>
+                <li><a href="tentang.html" class="hover:text-yellow-400">Tentang Kami</a></li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3 class="font-bold text-yellow-400 mb-4">
+                Ikuti Kami
+            </h3>
+
+            <div class="flex gap-3">
+
+                <a href="#" aria-label="Facebook" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="X" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bg-black/20 border-t border-gray-700 py-5 text-center text-xs text-gray-400">
+        © 2026 POLITIKA.ID. Hak Cipta Dilindungi.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// DATA BERITA
+const articles = [
+
+{
+    title: "Perkembangan Politik Nasional Menjadi Perhatian Publik",
+    category: "Nasional",
+    date: "12 November 2026",
+    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80",
+    description: "Dinamika politik nasional dan perkembangan kebijakan menjadi perhatian masyarakat Indonesia."
+},
+
+{
+    title: "Pemerintah Dorong Transformasi Digital Pelayanan Publik",
+    category: "Pemerintahan",
+    date: "11 November 2026",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+    description: "Pemanfaatan teknologi digital diharapkan meningkatkan kualitas pelayanan masyarakat."
+},
+
+{
+    title: "DPR dan Peran Pengawasan terhadap Pemerintah",
+    category: "Parlemen",
+    date: "10 November 2026",
+    image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=80",
+    description: "Parlemen memiliki fungsi penting dalam mengawasi jalannya pemerintahan."
+},
+
+{
+    title: "Membangun Demokrasi yang Sehat dan Transparan",
+    category: "Demokrasi",
+    date: "9 November 2026",
+    image: "https://images.unsplash.com/photo-1527525443983-6e60c75fff46?auto=format&fit=crop&w=800&q=80",
+    description: "Partisipasi masyarakat menjadi salah satu unsur penting dalam kehidupan demokrasi."
+},
+
+{
+    title: "Pentingnya Kebijakan Publik yang Berpihak kepada Masyarakat",
+    category: "Kebijakan",
+    date: "8 November 2026",
+    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+    description: "Kebijakan publik diharapkan mampu memberikan manfaat dan meningkatkan kesejahteraan."
+},
+
+{
+    title: "Pemerataan Pembangunan Menjadi Tantangan Politik Daerah",
+    category: "Daerah",
+    date: "7 November 2026",
+    image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80",
+    description: "Pemerataan pembangunan menjadi salah satu perhatian dalam penyelenggaraan pemerintahan daerah."
+},
+
+{
+    title: "Generasi Muda dan Masa Depan Politik Indonesia",
+    category: "Nasional",
+    date: "6 November 2026",
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80",
+    description: "Generasi muda dapat berpartisipasi dalam perkembangan demokrasi dan kehidupan berbangsa."
+},
+
+{
+    title: "Transparansi Pemerintahan dan Keterbukaan Informasi",
+    category: "Pemerintahan",
+    date: "5 November 2026",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80",
+    description: "Keterbukaan informasi menjadi bagian penting dalam membangun kepercayaan publik."
+},
+
+{
+    title: "Penguatan Sistem Pengawasan Kebijakan Publik",
+    category: "Kebijakan",
+    date: "4 November 2026",
+    image: "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?auto=format&fit=crop&w=800&q=80",
+    description: "Pengawasan diperlukan agar kebijakan publik berjalan sesuai aturan dan tujuan."
+}
+
+];
+
+
+// RENDER BERITA
+function renderArticles(data) {
+
+    const container = document.getElementById("newsContainer");
+    const empty = document.getElementById("emptyMessage");
+
+    container.innerHTML = "";
+
+    document.getElementById("resultCount").textContent =
+        "Menampilkan " + data.length + " berita";
+
+    if(data.length === 0) {
+
+        empty.classList.remove("hidden");
+        return;
+
+    }
+
+    empty.classList.add("hidden");
+
+    data.forEach((article, index) => {
+
+        container.innerHTML += `
+
+        <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm fade-in">
+
+            <div class="h-52 overflow-hidden relative">
+
+                <img src="${article.image}"
+                    alt="${article.title}"
+                    class="w-full h-full object-cover">
+
+                <span class="absolute top-4 left-4 red text-white text-xs font-bold px-3 py-2 rounded">
+                    ${article.category}
+                </span>
+
+            </div>
+
+            <div class="p-5">
+
+                <p class="text-xs text-gray-400 mb-3">
+                    <i class="fa-regular fa-calendar mr-1"></i>
+                    ${article.date}
+                </p>
+
+                <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                    ${article.title}
+                </h3>
+
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                    ${article.description}
+                </p>
+
+                <a href="detail.html"
+                    class="text-red-700 font-bold text-sm hover:text-navy">
+                    Baca Selengkapnya
+                    <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+        `;
+
+    });
+
+}
+
+
+// FILTER KATEGORI
+let selectedCategory = "Semua";
+
+function filterCategory(category) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+
+        button.classList.remove("active");
+
+        if(button.dataset.category === category) {
+            button.classList.add("active");
+        }
+
+    });
+
+    filterAndSearch();
+
+}
+
+
+// SEARCH
+document.getElementById("searchInput")
+.addEventListener("input", filterAndSearch);
+
+
+function filterAndSearch() {
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const filtered = articles.filter(article => {
+
+        const categoryMatch =
+            selectedCategory === "Semua" ||
+            article.category === selectedCategory;
+
+        const searchMatch =
+            article.title.toLowerCase().includes(keyword) ||
+            article.description.toLowerCase().includes(keyword) ||
+            article.category.toLowerCase().includes(keyword);
+
+        return categoryMatch && searchMatch;
+
+    });
+
+    renderArticles(filtered);
+
+}
+
+
+// CLICK BUTTONS
+document.querySelectorAll(".category-btn")
+.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        filterCategory(this.dataset.category);
+
+    });
+
+});
+
+
+// JAM DIGITAL
+function updateClock() {
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Jakarta"
+    });
+
+    const time = now.toLocaleTimeString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+    document.getElementById("clock").textContent =
+        date + " | " + time + " WIB";
+
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// LOAD AWAL
+renderArticles(articles);
+
+</script>
+
+</body>
+</html>

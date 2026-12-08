@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLITIKA.ID | Berita Politik Indonesia</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+        }
+
+        :root {
+            --navy: #0B192C;
+            --blue: #1E3E62;
+            --red: #B8001F;
+            --gold: #FFC107;
+        }
+
+        .navy {
+            background: var(--navy);
+        }
+
+        .red {
+            background: var(--red);
+        }
+
+        .text-navy {
+            color: var(--navy);
+        }
+
+        .text-red {
+            color: var(--red);
+        }
+
+        .headline {
+            background:
+                linear-gradient(90deg, rgba(11,25,44,.98), rgba(11,25,44,.82), rgba(11,25,44,.15)),
+                url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-card {
+            transition: .3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.10);
+        }
+
+        .news-card img {
+            transition: .5s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .nav-link {
+            transition: .2s;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .ticker {
+            animation: ticker 25s linear infinite;
+        }
+
+        @keyframes ticker {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .fade-in {
+            animation: fadeIn .8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+<!-- TOPBAR -->
+<div class="navy text-gray-300 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-2">
+        <div>
+            <i class="fa-regular fa-clock mr-2"></i>
+            <span id="clock">Memuat waktu...</span>
+        </div>
+
+        <div class="flex gap-4">
+            <span><i class="fa-solid fa-shield-halved mr-1"></i> Jurnalisme Independen</span>
+            <span><i class="fa-solid fa-rss mr-1"></i> Portal Berita Digital</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white sticky top-0 z-50 shadow-sm">
+
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap justify-between items-center gap-5">
+
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="navy text-white w-14 h-14 rounded-xl flex items-center justify-center border-b-4 border-red-700">
+                <i class="fa-solid fa-newspaper text-2xl"></i>
+            </div>
+
+            <div>
+                <h1 class="text-3xl font-black tracking-tight text-navy">
+                    POLITIKA<span class="text-red-700">.ID</span>
+                </h1>
+
+                <p class="text-[10px] text-gray-500 tracking-widest font-semibold">
+                    MENGAWAL DEMOKRASI, MENYUARAKAN FAKTA
+                </p>
+            </div>
+
+        </a>
+
+        <!-- SEARCH -->
+        <div class="relative w-full md:w-80">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari berita politik..."
+                class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 pl-11 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-900"
+            >
+
+            <i class="fa-solid fa-search absolute left-4 top-4 text-gray-400"></i>
+
+        </div>
+
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navy text-white">
+
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-8 overflow-x-auto whitespace-nowrap">
+
+            <a href="index.html" class="nav-link py-4 border-b-2 border-yellow-400 text-yellow-400">
+                <i class="fa-solid fa-house mr-2"></i>Beranda
+            </a>
+
+            <a href="kategori.html" class="nav-link py-4">
+                <i class="fa-solid fa-layer-group mr-2"></i>Kategori
+            </a>
+
+            <a href="nasional.html" class="nav-link py-4">
+                <i class="fa-solid fa-landmark mr-2"></i>Nasional
+            </a>
+
+            <a href="pemerintahan.html" class="nav-link py-4">
+                <i class="fa-solid fa-building-columns mr-2"></i>Pemerintahan
+            </a>
+
+            <a href="dpr.html" class="nav-link py-4">
+                <i class="fa-solid fa-users mr-2"></i>DPR & Parlemen
+            </a>
+
+            <a href="tentang.html" class="nav-link py-4">
+                <i class="fa-solid fa-circle-info mr-2"></i>Tentang Kami
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- BREAKING NEWS -->
+<div class="bg-red-700 text-white py-3 overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-4 flex items-center gap-5 overflow-hidden">
+
+        <span class="bg-white text-red-700 font-extrabold text-xs px-3 py-2 rounded flex-shrink-0">
+            BREAKING NEWS
+        </span>
+
+        <div class="overflow-hidden whitespace-nowrap">
+            <p class="ticker text-sm font-medium">
+                POLITIKA.ID — Mengikuti perkembangan politik, pemerintahan,
+                demokrasi, dan kebijakan publik Indonesia.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+
+    <!-- HEADLINE -->
+    <section class="headline rounded-2xl overflow-hidden min-h-[430px] flex items-center shadow-xl fade-in">
+
+        <div class="max-w-2xl p-7 md:p-12 text-white">
+
+            <div class="flex items-center gap-3 mb-5">
+
+                <span class="red px-4 py-2 rounded-full text-xs font-bold tracking-wider">
+                    HEADLINE UTAMA
+                </span>
+
+                <span class="text-gray-300 text-xs">
+                    12 November 2026
+                </span>
+
+            </div>
+
+            <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-5">
+                Dinamika Politik Indonesia dan Tantangan Demokrasi di Tahun 2026
+            </h2>
+
+            <p class="text-gray-300 leading-relaxed mb-7 text-sm md:text-base">
+                Perkembangan politik nasional menjadi perhatian masyarakat.
+                Berbagai kebijakan pemerintah, pengawasan parlemen, dan
+                dinamika demokrasi terus menjadi bahan diskusi publik.
+            </p>
+
+            <a href="detail.html"
+                class="inline-flex items-center gap-3 bg-red-700 hover:bg-red-800 px-6 py-3 rounded-lg font-bold text-sm transition">
+                Baca Selengkapnya
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION TITLE -->
+    <section class="mt-12">
+
+        <div class="flex justify-between items-center border-b-2 border-gray-200 pb-4 mb-7">
+
+            <div>
+                <p class="text-red-700 font-bold text-xs tracking-widest mb-1">
+                    INFORMASI TERBARU
+                </p>
+
+                <h2 class="text-2xl md:text-3xl font-extrabold text-navy">
+                    Berita Terkini
+                </h2>
+            </div>
+
+            <a href="kategori.html" class="text-sm font-bold text-red-700 hover:text-navy">
+                Lihat Semua <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+
+        </div>
+
+        <!-- NEWS GRID -->
+        <div id="newsContainer"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            <!-- CARD 1 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Gedung parlemen">
+
+                    <span class="absolute top-4 left-4 red text-white text-xs font-bold px-3 py-2 rounded">
+                        PARLEMEN
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        12 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Peran DPR dalam Mengawasi Kebijakan Pemerintah
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Fungsi pengawasan parlemen menjadi bagian penting
+                        dalam menjaga transparansi penyelenggaraan negara.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Teknologi dan pemerintahan">
+
+                    <span class="absolute top-4 left-4 bg-blue-900 text-white text-xs font-bold px-3 py-2 rounded">
+                        KEBIJAKAN
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        11 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Transformasi Digital untuk Meningkatkan Pelayanan Publik
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Pemanfaatan teknologi digital menjadi salah satu
+                        langkah dalam meningkatkan kualitas pelayanan masyarakat.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Demokrasi">
+
+                    <span class="absolute top-4 left-4 bg-green-700 text-white text-xs font-bold px-3 py-2 rounded">
+                        DEMOKRASI
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        10 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Pentingnya Partisipasi Masyarakat dalam Demokrasi
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Partisipasi masyarakat merupakan unsur penting
+                        dalam mewujudkan kehidupan demokrasi yang sehat.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Gedung pemerintahan">
+
+                    <span class="absolute top-4 left-4 red text-white text-xs font-bold px-3 py-2 rounded">
+                        PEMERINTAHAN
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        9 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Transparansi Pemerintahan Menjadi Sorotan Publik
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Keterbukaan informasi menjadi salah satu aspek
+                        penting dalam membangun kepercayaan masyarakat.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- CARD 5 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Diskusi masyarakat">
+
+                    <span class="absolute top-4 left-4 bg-blue-900 text-white text-xs font-bold px-3 py-2 rounded">
+                        POLITIK DAERAH
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        8 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Pemerataan Pembangunan Daerah Jadi Perhatian
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Pembangunan yang merata diperlukan agar setiap
+                        daerah mendapatkan kesempatan berkembang.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- CARD 6 -->
+            <article class="news-card bg-white rounded-xl overflow-hidden shadow-sm">
+
+                <div class="h-52 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover"
+                        alt="Ruang kerja">
+
+                    <span class="absolute top-4 left-4 bg-yellow-600 text-white text-xs font-bold px-3 py-2 rounded">
+                        NASIONAL
+                    </span>
+                </div>
+
+                <div class="p-5">
+
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fa-regular fa-calendar mr-1"></i>
+                        7 November 2026
+                    </p>
+
+                    <h3 class="text-lg font-extrabold text-navy leading-snug mb-3">
+                        Generasi Muda dan Masa Depan Politik Indonesia
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                        Generasi muda memiliki peran dalam menentukan
+                        arah perkembangan bangsa melalui partisipasi publik.
+                    </p>
+
+                    <a href="detail.html"
+                        class="text-red-700 font-bold text-sm hover:text-navy">
+                        Baca Selengkapnya →
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+        <p id="emptyMessage" class="hidden text-center py-12 text-gray-500">
+            Berita yang kamu cari tidak ditemukan.
+        </p>
+
+    </section>
+
+    <!-- SIDEBAR / POPULAR -->
+    <section class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-2">
+
+            <div class="border-b-2 border-gray-200 pb-3 mb-6">
+                <h2 class="text-2xl font-extrabold text-navy">
+                    <i class="fa-solid fa-fire text-red-700 mr-2"></i>
+                    Isu yang Banyak Dibahas
+                </h2>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm space-y-6">
+
+                <div class="flex gap-5 items-center">
+                    <span class="text-3xl font-black text-gray-200">01</span>
+                    <div>
+                        <h3 class="font-bold text-navy">
+                            Perkembangan kebijakan pemerintah
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Pemerintahan • Politik Nasional</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="flex gap-5 items-center">
+                    <span class="text-3xl font-black text-gray-200">02</span>
+                    <div>
+                        <h3 class="font-bold text-navy">
+                            Pengawasan DPR terhadap lembaga negara
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Parlemen • Demokrasi</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="flex gap-5 items-center">
+                    <span class="text-3xl font-black text-gray-200">03</span>
+                    <div>
+                        <h3 class="font-bold text-navy">
+                            Peran generasi muda dalam demokrasi
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Nasional • Generasi Muda</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ABOUT SIDEBAR -->
+        <aside class="navy text-white p-7 rounded-xl shadow-lg">
+
+            <i class="fa-solid fa-newspaper text-4xl text-yellow-400 mb-5"></i>
+
+            <h2 class="text-2xl font-extrabold mb-4">
+                Tentang POLITIKA.ID
+            </h2>
+
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                POLITIKA.ID merupakan portal berita digital yang
+                menyajikan informasi mengenai politik, pemerintahan,
+                demokrasi, dan kebijakan publik Indonesia.
+            </p>
+
+            <a href="tentang.html"
+                class="inline-block bg-red-700 hover:bg-red-800 px-5 py-3 rounded-lg text-sm font-bold transition">
+                Kenali Kami
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+
+        </aside>
+
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="mt-16 bg-white rounded-2xl shadow-sm p-8 md:p-12 text-center">
+
+        <div class="max-w-2xl mx-auto">
+
+            <i class="fa-solid fa-envelope-open-text text-4xl text-red-700 mb-5"></i>
+
+            <h2 class="text-2xl md:text-3xl font-extrabold text-navy mb-3">
+                Tetap Terhubung dengan Informasi
+            </h2>
+
+            <p class="text-gray-500 text-sm mb-6">
+                Ikuti perkembangan berita politik dan pemerintahan
+                melalui POLITIKA.ID.
+            </p>
+
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3">
+
+                <input type="email"
+                    required
+                    placeholder="Masukkan alamat email"
+                    class="flex-1 px-5 py-3 rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-blue-900">
+
+                <button type="submit"
+                    class="red text-white px-7 py-3 rounded-lg font-bold hover:bg-red-800 transition">
+                    Berlangganan
+                </button>
+
+            </form>
+
+            <p id="newsletterMessage" class="text-green-700 text-sm mt-4"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="navy text-white mt-16">
+
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <div>
+            <h2 class="text-3xl font-black mb-3">
+                POLITIKA<span class="text-red-500">.ID</span>
+            </h2>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+                Mengawal Demokrasi, Menyuarakan Fakta.
+                Portal berita digital yang menghadirkan
+                informasi politik dan pemerintahan.
+            </p>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-yellow-400 mb-4">Navigasi</h3>
+
+            <ul class="space-y-3 text-sm text-gray-300">
+                <li><a href="index.html" class="hover:text-yellow-400">Beranda</a></li>
+                <li><a href="kategori.html" class="hover:text-yellow-400">Kategori Berita</a></li>
+                <li><a href="nasional.html" class="hover:text-yellow-400">Nasional</a></li>
+                <li><a href="tentang.html" class="hover:text-yellow-400">Tentang Kami</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-yellow-400 mb-4">Media Sosial</h3>
+
+            <div class="flex gap-3">
+
+                <a href="#" aria-label="Facebook" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="X" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube" class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center hover:bg-red-700">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bg-black/20 border-t border-gray-700 py-5 text-center text-xs text-gray-400">
+        © 2026 POLITIKA.ID. Website proyek pembelajaran HTML, CSS & JavaScript.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // JAM DIGITAL
+    function updateClock() {
+
+        const now = new Date();
+
+        const options = {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Jakarta'
+        };
+
+        const date = now.toLocaleDateString('id-ID', options);
+
+        const time = now.toLocaleTimeString('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+
+        document.getElementById('clock').textContent =
+            date + ' | ' + time + ' WIB';
+
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+
+    // SEARCH BERITA
+    const searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener('input', function() {
+
+        const keyword = this.value.toLowerCase();
+
+        const cards = document.querySelectorAll('.news-card');
+
+        let found = 0;
+
+        cards.forEach(card => {
+
+            const text = card.innerText.toLowerCase();
+
+            if (text.includes(keyword)) {
+                card.style.display = 'flex';
+                found++;
+            } else {
+                card.style.display = 'none';
+            }
+
+        });
+
+        document.getElementById('emptyMessage')
+            .classList.toggle('hidden', found !== 0);
+
+    });
+
+
+    // NEWSLETTER
+    document.getElementById('newsletterForm')
+        .addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            document.getElementById('newsletterMessage').textContent =
+                'Terima kasih! Fitur berlangganan ini masih berupa demo.';
+
+            this.reset();
+
+        });
+
+</script>
+
+</body>
+</html>
